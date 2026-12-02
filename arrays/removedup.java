@@ -1,4 +1,4 @@
-
+import java.util.*;
 class removedup{
     public static void main(String[] args) {
         int[] nums = {1,2,3,1};
@@ -12,6 +12,21 @@ class removedup{
         int res = i+1;
         System.out.println(res);
        
+    }
+
+    static int check(int[] nums){
+        HashSet<Integer> set = new HashSet<>();
+        for(int i=0;i<nums.length;i++){
+            set.add(nums[i]);
+        }
+        int k = set.size();
+        int index=0;
+        for(int it:set){
+            nums[index]=it;
+            index++;
+
+        }
+        return k;
     }
 
 
