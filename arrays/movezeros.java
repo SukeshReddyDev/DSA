@@ -6,23 +6,22 @@ class Main {
         int[] arr = {0, 0, 0, 1, 3, -2};
         move(arr);
     }
-    static void move(int[] arr){
-        int i = 0;
-        int[] temp = new int[arr.length];
-        for(int j = 0; j < arr.length; j++){
-            if(arr[j] != 0){
-                temp[i] = arr[j];
-                i++;
+    static int[] check(int[] nums){
+        ArrayList<Integer> temp = new ArrayList<>();
+        for(int i=0;i<nums.length;i++){
+            if(nums[i]!=0){
+                temp.add(nums[i]);
             }
         }
-        for(int j = 0; j < temp.length; j++){
-            arr[j] = temp[j];
+        int nz = temp.size();
+        for(int i=0;i<nz;i++){
+            nums[i]=temp.get(i);
         }
-        int nonzero = i;
-        for(int j = nonzero; j < arr.length; j++){
-            arr[j] = 0;
+        for(int i=nz;i<nums.length;i++){
+            nums[i]=0;
         }
-        System.out.println(Arrays.toString(arr));
+        return nums;
+
     }
 }
 
@@ -36,27 +35,22 @@ class Main {
         swap(nums);
 
     }
-    static void swap(int[] nums){
-        int j = -1;
-        for(int i=0;i < nums.length;i++){
-            if(nums[i] == 0){
-                j=i;
-                break;
+    static int[] check(int[] nums){
+        int l=0;
+        int r=0;
+        while(r<nums.length){
+            if(nums[r]!=0){
+                int temp=nums[l];
+                nums[l]=nums[r];
+                nums[r]=temp;
+                l++;
+                r++;
+            }
+            else{
+                r++;
             }
         }
-        if(j==-1){
-            System.out.println("No zeros present");
-            System.out.println(Arrays.toString(nums));
-            return;
-        }
-        for(int i =j+1;i<nums.length;i++){
-            if(nums[i] != 0){
-                int temp = nums[i];
-                nums[i] = nums[j];
-                nums[j] = temp;
-                j++;
-            }
-        }
-        System.out.println(Arrays.toString(nums));
+        return nums;
+
     }
 }
